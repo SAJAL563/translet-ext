@@ -1,0 +1,83 @@
+/* The main popup bubble */
+.hindi-translator-popup {
+  position: absolute;
+  z-index: 999999;
+  
+  /* Dark purple translucent background */
+  background-color: rgba(60, 0, 80, 0.9);
+  
+  border-radius: 12px;
+  padding: 12px 18px;
+  
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 15px;
+  color: white;
+  line-height: 1.5;
+
+  /* Make it wider */
+  max-width: 450px;
+  
+  /* Make it scrollable for long text */
+  max-height: 300px; /* Won't get taller than this */
+  overflow-y: auto;   /* Adds a scrollbar if needed */
+  
+  /* Better for reading paragraphs */
+  text-align: left;
+  
+  /* Initial state for the animation */
+  opacity: 0;
+  transform: translateY(10px) scale(0.9);
+  
+  /* The 'Apple-like' spring animation */
+  transition: opacity 0.2s ease-out,
+              transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.5s ease-in-out;
+
+  /* Light purple animated border (using box-shadow) */
+  box-shadow: 0 0 0 0px rgba(180, 100, 255, 0.7),
+              0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* When the popup is active/revealed */
+.hindi-translator-popup.active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  
+  /* Animate the border shadow to expand */
+  box-shadow: 0 0 0 4px rgba(180, 100, 255, 0.7),
+              0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Loading state */
+.hindi-translator-popup.loading {
+  color: #d8c2ff;
+  font-style: italic;
+  text-align: center; /* Loading text can be centered */
+}
+
+/* Container for all the words */
+.hindi-translator-popup .translated-text {
+  color: #d8c2ff;
+  font-weight: bold;
+}
+
+/* --- NEW WORD-BY-WORD ANIMATION --- */
+
+/* Individual word styling */
+.translator-word {
+  display: inline-block; /* Allows transform */
+  
+  /* Initial state: invisible and 5px down */
+  opacity: 0;
+  transform: translateY(5px);
+  
+  /* Animation for each word */
+  transition: opacity 0.25s ease-out, 
+              transform 0.25s ease-out;
+}
+
+/* Revealed state for each word */
+.translator-word.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
